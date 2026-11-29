@@ -1,10 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import {
-  PROJECT_DETAIL_SEQUENCE,
-  PageId,
-  ProjectItem,
-} from "@/data/portfolio";
+import { PROJECT_DETAIL_SEQUENCE, PageId, ProjectItem } from "@/data/portfolio";
 import { SectionBreadcrumb } from "@/components/ui/SectionBreadcrumb";
 import { FlowerBullet } from "@/components/ornaments/FlowerBullet";
 
@@ -14,27 +10,15 @@ interface ProjectDetailSpreadProps {
   onOpenLightbox: (project: ProjectItem) => void;
 }
 
-export function getProjectDetailSpread({
-  project,
-  onNavigate,
-  onOpenLightbox,
-}: ProjectDetailSpreadProps) {
+export function getProjectDetailSpread({ project, onNavigate, onOpenLightbox }: ProjectDetailSpreadProps) {
   const detailIdx = PROJECT_DETAIL_SEQUENCE.indexOf(project.id);
-  const prevProjectId =
-    detailIdx > 0 ? PROJECT_DETAIL_SEQUENCE[detailIdx - 1] : null;
-  const nextProjectId =
-    detailIdx >= 0 && detailIdx < PROJECT_DETAIL_SEQUENCE.length - 1
-      ? PROJECT_DETAIL_SEQUENCE[detailIdx + 1]
-      : null;
+  const prevProjectId = detailIdx > 0 ? PROJECT_DETAIL_SEQUENCE[detailIdx - 1] : null;
+  const nextProjectId = detailIdx >= 0 && detailIdx < PROJECT_DETAIL_SEQUENCE.length - 1 ? PROJECT_DETAIL_SEQUENCE[detailIdx + 1] : null;
 
   const infoSide = (
     <div className="flex h-full flex-col justify-between gap-5">
       <div className="space-y-5">
-        <SectionBreadcrumb
-          parentLabel="Portofolio"
-          label={project.title}
-          onParentClick={() => onNavigate("peta-karya")}
-        />
+        <SectionBreadcrumb parentLabel="Portofolio" label={project.title} onParentClick={() => onNavigate("peta-karya")} />
 
         <h1 className="font-display text-2xl sm:text-3xl xl:text-[36px] font-normal leading-[1.18] tracking-tight text-ink">
           {project.displayTitleLines.map((line, i) => (
@@ -46,9 +30,7 @@ export function getProjectDetailSpread({
 
         <div className="space-y-1.5">
           <p className="text-xs font-medium text-coral">_ringkasan</p>
-          <p className="text-xs sm:text-[13px] leading-relaxed text-ink-body">
-            {project.summary}
-          </p>
+          <p className="text-xs sm:text-[13px] leading-relaxed text-ink-body">{project.summary}</p>
         </div>
 
         <div className="space-y-1.5">
@@ -60,10 +42,7 @@ export function getProjectDetailSpread({
 
         <div className="flex flex-wrap gap-2 pt-1">
           {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-sage/80 px-3.5 py-1 text-xs text-ink-body"
-            >
+            <span key={tag} className="rounded-full border border-sage/80 px-3.5 py-1 text-xs text-ink-body">
               {tag}
             </span>
           ))}
@@ -72,11 +51,7 @@ export function getProjectDetailSpread({
 
       {/* Compact project navigation controls: back to Peta Karya + prev/next project */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle/70 pt-3 text-[11px] sm:text-xs">
-        <button
-          type="button"
-          onClick={() => onNavigate("peta-karya")}
-          className="inline-flex items-center gap-1.5 text-ink-muted hover:text-coral transition-colors cursor-pointer"
-        >
+        <button type="button" onClick={() => onNavigate("peta-karya")} className="inline-flex items-center gap-1.5 text-ink-muted hover:text-coral transition-colors cursor-pointer">
           <span aria-hidden="true">←</span>
           <span>Peta Karya</span>
         </button>

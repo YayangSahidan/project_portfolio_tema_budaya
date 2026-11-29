@@ -13,22 +13,12 @@ export function getAboutSpread() {
       <div className="my-auto flex items-center justify-center py-3">
         <div className="relative w-[220px] sm:w-[255px] xl:w-[275px]">
           {/* Subtle tilted paper backing shadow matching PDF page 3 */}
-          <div
-            className="absolute inset-0 translate-x-2 translate-y-1.5 rotate-[2.2deg] bg-white/12 rounded-[2px]"
-            aria-hidden="true"
-          />
+          <div className="absolute inset-0 translate-x-2 translate-y-1.5 rotate-[2.2deg] bg-white/12 rounded-[2px]" aria-hidden="true" />
 
           {/* White polaroid frame */}
           <div className="relative bg-white p-2 sm:p-2.5 shadow-2xl">
             <div className="relative aspect-[3/4.1] w-full overflow-hidden bg-white">
-              <Image
-                src={PROFILE.profileImage}
-                alt="Foto split-portrait Yayang Sahidan (Sahid)"
-                fill
-                sizes="(max-width: 768px) 240px, 280px"
-                className="object-cover object-top"
-                priority
-              />
+              <Image src={PROFILE.profileImage} alt="Foto split-portrait Yayang Sahidan (Sahid)" fill sizes="(max-width: 768px) 240px, 280px" className="object-cover object-top" priority />
             </div>
 
             {/* 4 Corner Patrakomala mini flowers */}
@@ -48,9 +38,7 @@ export function getAboutSpread() {
     <div className="flex h-full flex-col justify-center gap-5">
       {/* Card 1: _Halo, saya Sahid */}
       <section className="rounded-xl border border-border-subtle bg-page-elevated/85 p-5 sm:p-6">
-        <h2 className="inline-block bg-coral px-2.5 py-0.5 text-xs sm:text-[13px] font-semibold text-canvas">
-          _Halo, saya {PROFILE.shortName}
-        </h2>
+        <h2 className="inline-block bg-coral px-2.5 py-0.5 text-xs sm:text-[13px] font-semibold text-canvas">_Halo, saya {PROFILE.shortName}</h2>
 
         <ul className="mt-5 space-y-2.5 text-xs sm:text-[13px] leading-relaxed text-ink-body">
           {PROFILE.bioPoints.map((point, index) => (
@@ -66,9 +54,7 @@ export function getAboutSpread() {
 
       {/* Card 2: _Bahasa & Framework */}
       <section className="rounded-xl border border-border-subtle bg-page-elevated/85 p-5 sm:p-6">
-        <h2 className="inline-block bg-coral px-2.5 py-0.5 text-xs sm:text-[13px] font-semibold text-canvas">
-          _Bahasa &amp; Framework
-        </h2>
+        <h2 className="inline-block bg-coral px-2.5 py-0.5 text-xs sm:text-[13px] font-semibold text-canvas">_Bahasa &amp; Framework</h2>
 
         <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 text-xs sm:text-[13px] text-ink-body">
           {PROFILE.languagesAndFrameworks.map((tech) => (

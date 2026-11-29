@@ -1,14 +1,4 @@
-export type PageId =
-  | "beranda"
-  | "daftar-isi"
-  | "tentang"
-  | "keahlian"
-  | "peta-karya"
-  | "karya-art-gallery"
-  | "karya-ai-agent-hermes"
-  | "karya-website-portfolio"
-  | "karya-coffee-shop"
-  | "kontak";
+export type PageId = "beranda" | "daftar-isi" | "tentang" | "keahlian" | "peta-karya" | "karya-art-gallery" | "karya-ai-agent-hermes" | "karya-website-portfolio" | "karya-coffee-shop" | "kontak";
 
 export type TabId = "beranda" | "tentang" | "karya" | "kontak";
 
@@ -80,13 +70,12 @@ export const BINDER_TABS: { id: TabId; label: string; targetPage: PageId }[] = [
   { id: "kontak", label: "Kontak", targetPage: "kontak" },
 ];
 
-export const TOC_ITEMS: { code: string; title: string; targetPage: PageId }[] =
-  [
-    { code: "/*03", title: "Tentang Saya", targetPage: "tentang" },
-    { code: "/*04", title: "Keahlian", targetPage: "keahlian" },
-    { code: "/*05", title: "Peta Karya", targetPage: "peta-karya" },
-    { code: "/*06", title: "Kontak", targetPage: "kontak" },
-  ];
+export const TOC_ITEMS: { code: string; title: string; targetPage: PageId }[] = [
+  { code: "/*03", title: "Tentang Saya", targetPage: "tentang" },
+  { code: "/*04", title: "Keahlian", targetPage: "keahlian" },
+  { code: "/*05", title: "Peta Karya", targetPage: "peta-karya" },
+  { code: "/*06", title: "Kontak", targetPage: "kontak" },
+];
 
 export const PROFILE = {
   fullName: "Yayang Sahidan",
@@ -99,18 +88,8 @@ export const PROFILE = {
   batikNoteHighlight: "Batik",
   batikNoteRest: "Patrakomala, motif bunga batik bandung",
   profileImage: "/images/profile-split.jpg",
-  bioPoints: [
-    "Mahasiswa Sistem Informasi, ITB STIKOM Bali.",
-    "Fokus pada frontend development dan UI design.",
-    "Membangun website dan prototipe UI.",
-    "Berbasis di Denpasar, Bali.",
-  ],
-  languagesAndFrameworks: [
-    "HTML & CSS",
-    "React / Next.js",
-    "JavaScript",
-    "Three.js",
-  ],
+  bioPoints: ["Mahasiswa Sistem Informasi, ITB STIKOM Bali.", "Fokus pada frontend development dan UI design.", "Membangun website dan prototipe UI.", "Berbasis di Denpasar, Bali."],
+  languagesAndFrameworks: ["HTML & CSS", "React / Next.js", "JavaScript", "Three.js"],
   contactStatus: "Terbuka untuk proyek frontend dan UI design.",
   contacts: {
     email: {
@@ -156,8 +135,7 @@ export const PROJECTS: ProjectItem[] = [
     slug: "website-portfolio",
     title: "Website Portfolio",
     displayTitleLines: ["Website Portfolio"],
-    summary:
-      "Website untuk memperkenalkan diri ke publik. Kemampuan dan capaian tampil rapi dalam satu halaman, sehingga nilai diri bertambah dan lebih mudah dikenal banyak orang.",
+    summary: "Website untuk memperkenalkan diri ke publik. Kemampuan dan capaian tampil rapi dalam satu halaman, sehingga nilai diri bertambah dan lebih mudah dikenal banyak orang.",
     role: "Full Stack",
     tags: ["Next.js"],
     image: "/images/project-portfolio.png",
@@ -171,8 +149,7 @@ export const PROJECTS: ProjectItem[] = [
     slug: "website-art-gallery",
     title: "Website Art Gallery",
     displayTitleLines: ["Website", "Art Gallery"],
-    summary:
-      "Website galeri untuk Uswa JMD Art. Pengunjung menyaring karya berdasarkan kategori (Mixed Media, Acrylic) dan langsung menghubungi galeri lewat WhatsApp untuk membeli.",
+    summary: "Website galeri untuk Uswa JMD Art. Pengunjung menyaring karya berdasarkan kategori (Mixed Media, Acrylic) dan langsung menghubungi galeri lewat WhatsApp untuk membeli.",
     role: "Desain & coding",
     tags: ["Multi-page", "Responsive"],
     image: "/images/project-art-gallery.png",
@@ -186,8 +163,7 @@ export const PROJECTS: ProjectItem[] = [
     slug: "ai-agent-hermes",
     title: "AI Agent Hermes",
     displayTitleLines: ["AI Agent", "Hermes"],
-    summary:
-      "Proyek AI Agent Hermes untuk membantu otomatisasi tugas, pemrosesan perintah, dan interaksi cerdas secara cepat dalam satu alur kerja yang efisien.",
+    summary: "Proyek AI Agent Hermes untuk membantu otomatisasi tugas, pemrosesan perintah, dan interaksi cerdas secara cepat dalam satu alur kerja yang efisien.",
     role: "AI Integration & Dev",
     tags: ["AI Agent", "Automation"],
     image: "/images/project-ai-agent-hermes.jpg",
@@ -201,8 +177,7 @@ export const PROJECTS: ProjectItem[] = [
     slug: "aplikasi-mobile-coffee-shop",
     title: "Aplikasi Mobile Coffee Shop",
     displayTitleLines: ["Aplikasi Mobile", "Coffee Shop"],
-    summary:
-      "Mempermudah Customer melakukan pemesanan kopi melalui aplikasi mobile yang mana aplikasi ini tersedia pesan antar dan self pick-up tanpa harus antri dan menunggu lama di counter coffee.",
+    summary: "Mempermudah Customer melakukan pemesanan kopi melalui aplikasi mobile yang mana aplikasi ini tersedia pesan antar dan self pick-up tanpa harus antri dan menunggu lama di counter coffee.",
     role: "UI Design",
     tags: ["Figma"],
     image: "/images/project-coffee-shop.png",
@@ -213,14 +188,7 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const PROJECTS_BY_ID: Record<string, ProjectItem> = Object.fromEntries(
-  PROJECTS.map((project) => [project.id, project])
-);
+export const PROJECTS_BY_ID: Record<string, ProjectItem> = Object.fromEntries(PROJECTS.map((project) => [project.id, project]));
 
 /** Sequence of detail spreads matching PDF pages 6, 7, 8, 9 */
-export const PROJECT_DETAIL_SEQUENCE: PageId[] = [
-  "karya-art-gallery",
-  "karya-ai-agent-hermes",
-  "karya-website-portfolio",
-  "karya-coffee-shop",
-];
+export const PROJECT_DETAIL_SEQUENCE: PageId[] = ["karya-art-gallery", "karya-ai-agent-hermes", "karya-website-portfolio", "karya-coffee-shop"];

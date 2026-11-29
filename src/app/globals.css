@@ -91,61 +91,30 @@ body {
 
 /* Realistic paper spine curvature shading */
 .page-spine-left {
-  background-image: linear-gradient(
-    to left,
-    rgba(0, 0, 0, 0.34) 0%,
-    rgba(0, 0, 0, 0.14) 3.5%,
-    rgba(255, 255, 255, 0.015) 7.5%,
-    transparent 16%
-  );
+  background-image: linear-gradient(to left, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.14) 3.5%, rgba(255, 255, 255, 0.015) 7.5%, transparent 16%);
 }
 
 .page-spine-right {
-  background-image: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 0.34) 0%,
-    rgba(0, 0, 0, 0.14) 3.5%,
-    rgba(255, 255, 255, 0.015) 7.5%,
-    transparent 16%
-  );
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.14) 3.5%, rgba(255, 255, 255, 0.015) 7.5%, transparent 16%);
 }
 
 .mobile-page-spine {
-  background-image: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 0.32) 0%,
-    rgba(0, 0, 0, 0.1) 4%,
-    transparent 12%
-  );
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.1) 4%, transparent 12%);
 }
 
 /* Tactile bottom corner curl peel visual on hover (does not distort sheet geometry) */
 .page-corner-peel-right {
-  background: linear-gradient(
-    315deg,
-    #14150f 0%,
-    #14150f 46%,
-    #2f3128 50%,
-    #3c3f34 55%,
-    rgba(242, 100, 68, 0.24) 60%,
-    transparent 62%
-  );
-  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+  background: linear-gradient(315deg, #14150f 0%, #14150f 46%, #2f3128 50%, #3c3f34 55%, rgba(242, 100, 68, 0.24) 60%, transparent 62%);
+  transition:
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
     height 240ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 200ms ease;
 }
 
 .page-corner-peel-left {
-  background: linear-gradient(
-    45deg,
-    #14150f 0%,
-    #14150f 46%,
-    #2f3128 50%,
-    #3c3f34 55%,
-    rgba(242, 100, 68, 0.24) 60%,
-    transparent 62%
-  );
-  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+  background: linear-gradient(45deg, #14150f 0%, #14150f 46%, #2f3128 50%, #3c3f34 55%, rgba(242, 100, 68, 0.24) 60%, transparent 62%);
+  transition:
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
     height 240ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 200ms ease;
 }

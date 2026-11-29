@@ -7,15 +7,9 @@ import React from "react";
  */
 export function DesktopSpiralRings() {
   return (
-    <div
-      className="pointer-events-none absolute inset-y-8 left-1/2 z-40 hidden -translate-x-1/2 lg:flex flex-col items-center justify-between py-2"
-      aria-hidden="true"
-    >
+    <div className="pointer-events-none absolute inset-y-8 left-1/2 z-40 hidden -translate-x-1/2 lg:flex flex-col items-center justify-between py-2" aria-hidden="true">
       {Array.from({ length: 9 }).map((_, idx) => (
-        <div
-          key={idx}
-          className="relative flex items-center justify-center w-[92px] xl:w-[104px] h-5"
-        >
+        <div key={idx} className="relative flex items-center justify-center w-[92px] xl:w-[104px] h-5">
           {/* Left punched binder hole */}
           <span className="absolute left-0 h-4 w-4 rounded-full bg-[#10110c] border border-[#3a3c30] shadow-inner" />
           {/* Right punched binder hole */}
@@ -34,10 +28,7 @@ export function DesktopSpiralRings() {
  */
 export function MobileSpiralRings() {
   return (
-    <div
-      className="pointer-events-none absolute inset-y-7 -left-3 z-40 flex lg:hidden flex-col items-center justify-between py-2"
-      aria-hidden="true"
-    >
+    <div className="pointer-events-none absolute inset-y-7 -left-3 z-40 flex lg:hidden flex-col items-center justify-between py-2" aria-hidden="true">
       {Array.from({ length: 9 }).map((_, idx) => (
         <div key={idx} className="relative flex items-center">
           <span className="h-[7px] w-6 rounded-full bg-coral shadow-[0_2px_5px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.3)] z-10" />

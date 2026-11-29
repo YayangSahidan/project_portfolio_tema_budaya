@@ -8,20 +8,14 @@ interface WorkMapSpreadProps {
   onNavigate: (page: PageId) => void;
 }
 
-export function getWorkMapSpread({
-  hoveredProjectId,
-  onHoverProject,
-  onNavigate,
-}: WorkMapSpreadProps) {
+export function getWorkMapSpread({ hoveredProjectId, onHoverProject, onNavigate }: WorkMapSpreadProps) {
   const left = (
     <div className="flex h-full flex-col justify-between gap-6">
       <SectionBreadcrumb parentLabel="Portofolio" label="Peta Karya" />
 
       {/* Interactive _karya/ Directory Tree */}
       <div className="my-auto py-2">
-        <div className="inline-block bg-coral px-2.5 py-0.5 text-xs sm:text-[13px] font-semibold text-canvas">
-          _karya/
-        </div>
+        <div className="inline-block bg-coral px-2.5 py-0.5 text-xs sm:text-[13px] font-semibold text-canvas">_karya/</div>
 
         <div className="relative ml-3.5 border-l border-border-strong pl-5 pt-4 space-y-3.5">
           {PROJECTS.map((project, index) => {
@@ -30,19 +24,9 @@ export function getWorkMapSpread({
             return (
               <div key={project.id} className="relative flex items-center">
                 {/* Horizontal connector branch */}
-                <span
-                  className={`absolute -left-5 top-1/2 h-px w-5 transition-colors duration-200 ${
-                    isHighlighted ? "bg-coral" : "bg-border-strong"
-                  }`}
-                  aria-hidden="true"
-                />
+                <span className={`absolute -left-5 top-1/2 h-px w-5 transition-colors duration-200 ${isHighlighted ? "bg-coral" : "bg-border-strong"}`} aria-hidden="true" />
                 {/* Mask vertical line below last item */}
-                {isLast && (
-                  <span
-                    className="absolute -left-[21px] top-1/2 bottom-[-16px] w-[3px] bg-page"
-                    aria-hidden="true"
-                  />
-                )}
+                {isLast && <span className="absolute -left-[21px] top-1/2 bottom-[-16px] w-[3px] bg-page" aria-hidden="true" />}
 
                 <button
                   type="button"
@@ -52,9 +36,7 @@ export function getWorkMapSpread({
                   onBlur={() => onHoverProject(null)}
                   onClick={() => onNavigate(project.id)}
                   className={`w-full rounded-md border px-4 py-2.5 text-center text-xs sm:text-[13px] font-medium transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-coral ${
-                    isHighlighted
-                      ? "border-coral bg-page-hover text-coral shadow-[0_0_0_1px_rgba(242,100,68,0.28)] translate-x-0.5"
-                      : "border-border-subtle bg-[#34362C] text-ink hover:border-coral/70"
+                    isHighlighted ? "border-coral bg-page-hover text-coral shadow-[0_0_0_1px_rgba(242,100,68,0.28)] translate-x-0.5" : "border-border-subtle bg-[#34362C] text-ink hover:border-coral/70"
                   }`}
                 >
                   {project.title}
@@ -67,8 +49,7 @@ export function getWorkMapSpread({
 
       {/* Bottom counter note matching PDF page 5 */}
       <p className="text-[11px] sm:text-xs text-ink-muted">
-        <span className="text-coral">&gt; {PROJECTS.length}</span> karya, klik
-        untuk membuka detail
+        <span className="text-coral">&gt; {PROJECTS.length}</span> karya, klik untuk membuka detail
       </p>
     </div>
   );
@@ -84,15 +65,11 @@ export function getWorkMapSpread({
               onMouseEnter={() => onHoverProject(project.id)}
               onMouseLeave={() => onHoverProject(null)}
               className={`rounded-xl border px-4 py-3 transition-all duration-200 ${
-                isHighlighted
-                  ? "border-coral bg-page-hover shadow-[0_0_0_1px_rgba(242,100,68,0.28)]"
-                  : "border-border-subtle bg-page-elevated/85 hover:border-border-strong"
+                isHighlighted ? "border-coral bg-page-hover shadow-[0_0_0_1px_rgba(242,100,68,0.28)]" : "border-border-subtle bg-page-elevated/85 hover:border-border-strong"
               }`}
             >
               <div className="flex items-start justify-between gap-2">
-                <h3 className="text-sm sm:text-[15px] font-semibold text-ink">
-                  {project.title}
-                </h3>
+                <h3 className="text-sm sm:text-[15px] font-semibold text-ink">{project.title}</h3>
               </div>
 
               <div className="mt-1.5 space-y-0.5">
@@ -107,10 +84,7 @@ export function getWorkMapSpread({
                   <p className="mb-1 text-[11px] text-coral">_tag</p>
                   <div className="flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-sage/75 px-2.5 py-0.5 text-[11px] text-ink-body"
-                      >
+                      <span key={tag} className="rounded-full border border-sage/75 px-2.5 py-0.5 text-[11px] text-ink-body">
                         {tag}
                       </span>
                     ))}

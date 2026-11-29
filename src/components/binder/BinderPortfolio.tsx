@@ -1,14 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  PAGE_ORDER,
-  PROFILE,
-  PROJECTS,
-  PROJECTS_BY_ID,
-  PageId,
-  ProjectItem,
-} from "@/data/portfolio";
+import { PAGE_ORDER, PROFILE, PROJECTS, PROJECTS_BY_ID, PageId, ProjectItem } from "@/data/portfolio";
 import { DesktopSpiralRings, MobileSpiralRings } from "./SpiralRings";
 import { DesktopBinderTabs, MobileBinderTabs } from "./BinderTabs";
 import { CurvedFlipSheet } from "./CurvedFlipSheet";
@@ -72,9 +65,7 @@ export function BinderPortfolio() {
   const [reducedFadeKey, setReducedFadeKey] = useState(0);
   const [cornerHover, setCornerHover] = useState<"left" | "right" | null>(null);
   const [hoveredProjectId, setHoveredProjectId] = useState<PageId | null>(null);
-  const [lightboxProject, setLightboxProject] = useState<ProjectItem | null>(
-    null
-  );
+  const [lightboxProject, setLightboxProject] = useState<ProjectItem | null>(null);
 
   // Synchronous refs eliminate ALL stale closures in rAF / keyboard / hashchange / drag
   const currentIndexRef = useRef<number>(0);
@@ -168,28 +159,18 @@ export function BinderPortfolio() {
   }, [getLogicalIndex, setActiveTransition, setSettledIndex, stopRaf]);
 
   const runTransitionLoop = useCallback(
-    (
-      mode: "desktop" | "mobile",
-      fromIndex: number,
-      toIndex: number,
-      direction: "next" | "prev",
-      startProgress: number,
-      targetProgress: number,
-      isReverting: boolean
-    ) => {
+    (mode: "desktop" | "mobile", fromIndex: number, toIndex: number, direction: "next" | "prev", startProgress: number, targetProgress: number, isReverting: boolean) => {
       stopRaf();
       transitionIdRef.current += 1;
       const myId = transitionIdRef.current;
 
-      const baseDuration =
-        mode === "desktop" ? DESKTOP_TURN_DURATION : MOBILE_TURN_DURATION;
+      const baseDuration = mode === "desktop" ? DESKTOP_TURN_DURATION : MOBILE_TURN_DURATION;
       const distance = Math.abs(targetProgress - startProgress);
       const duration = Math.max(200, baseDuration * Math.max(0.35, distance));
       const startTime = performance.now();
 
       // Immediate first frame response (zero dead-delay)
-      const initialProgress =
-        startProgress === 0 && targetProgress === 1 ? 0.02 : startProgress;
+      const initialProgress = startProgress === 0 && targetProgress === 1 ? 0.02 : startProgress;
 
       setActiveTransition({
         id: myId,
@@ -209,14 +190,7 @@ export function BinderPortfolio() {
         const elapsed = now - startTime;
         const linear = clamp01(elapsed / duration);
 
-        const nextProgress =
-          linear >= 1
-            ? targetProgress
-            : startProgress === 0 && targetProgress === 1
-            ? Math.max(0.02, flowingPaperEase(linear))
-            : startProgress +
-              (targetProgress - startProgress) *
-                (1 - Math.pow(1 - linear, 2.5));
+        const nextProgress = linear >= 1 ? targetProgress : startProgress === 0 && targetProgress === 1 ? Math.max(0.02, flowingPaperEase(linear)) : startProgress + (targetProgress - startProgress) * (1 - Math.pow(1 - linear, 2.5));
 
         if (linear < 1) {
           setActiveTransition({
@@ -243,7 +217,7 @@ export function BinderPortfolio() {
 
       rafRef.current = requestAnimationFrame(step);
     },
-    [setActiveTransition, setSettledIndex, stopRaf]
+    [setActiveTransition, setSettledIndex, stopRaf],
   );
 
   const navigateToIndex = useCallback(
@@ -265,9 +239,7 @@ export function BinderPortfolio() {
         syncBrowserHash(targetIndex);
       }
 
-      const prefersReduced =
-        typeof window !== "undefined" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const prefersReduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (prefersReduced) {
         setSettledIndex(targetIndex);
@@ -275,16 +247,13 @@ export function BinderPortfolio() {
         return;
       }
 
-      const isDesktop =
-        typeof window !== "undefined" &&
-        window.matchMedia("(min-width: 1024px)").matches;
+      const isDesktop = typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
       const mode: "desktop" | "mobile" = isDesktop ? "desktop" : "mobile";
-      const direction: "next" | "prev" =
-        targetIndex > originIndex ? "next" : "prev";
+      const direction: "next" | "prev" = targetIndex > originIndex ? "next" : "prev";
 
       runTransitionLoop(mode, originIndex, targetIndex, direction, 0, 1, false);
     },
-    [runTransitionLoop, setSettledIndex, settlePendingTransition, syncBrowserHash]
+    [runTransitionLoop, setSettledIndex, settlePendingTransition, syncBrowserHash],
   );
 
   const navigateToPage = useCallback(
@@ -294,7 +263,7 @@ export function BinderPortfolio() {
         navigateToIndex(idx, true);
       }
     },
-    [navigateToIndex]
+    [navigateToIndex],
   );
 
   const goPrev = useCallback(() => {
@@ -356,12 +325,7 @@ export function BinderPortfolio() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (lightboxProject) return;
       const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable)
-      ) {
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
         return;
       }
 
@@ -385,10 +349,7 @@ export function BinderPortfolio() {
   // ==========================================================
   // REAL-TIME INTERACTIVE DRAG-TO-TURN (Desktop Pointer)
   // ==========================================================
-  const startDesktopCornerDrag = (
-    direction: "next" | "prev",
-    e: React.PointerEvent
-  ) => {
+  const startDesktopCornerDrag = (direction: "next" | "prev", e: React.PointerEvent) => {
     if (e.button !== 0) return;
 
     // Settle any previous flip cleanly so corner clicks/drags NEVER stall
@@ -421,10 +382,7 @@ export function BinderPortfolio() {
     const drag = dragSessionRef.current;
     if (!drag || drag.mode !== "desktop") return;
 
-    const dx =
-      drag.direction === "next"
-        ? drag.startX - e.clientX
-        : e.clientX - drag.startX;
+    const dx = drag.direction === "next" ? drag.startX - e.clientX : e.clientX - drag.startX;
 
     if (!drag.active && Math.abs(dx) > 6) {
       drag.active = true;
@@ -461,26 +419,10 @@ export function BinderPortfolio() {
 
     if (shouldComplete) {
       syncBrowserHash(drag.toIndex);
-      runTransitionLoop(
-        "desktop",
-        drag.fromIndex,
-        drag.toIndex,
-        drag.direction,
-        currentProgress,
-        1,
-        false
-      );
+      runTransitionLoop("desktop", drag.fromIndex, drag.toIndex, drag.direction, currentProgress, 1, false);
     } else {
       // Spring smoothly back to origin without mutating URL hash
-      runTransitionLoop(
-        "desktop",
-        drag.fromIndex,
-        drag.toIndex,
-        drag.direction,
-        currentProgress,
-        0,
-        true
-      );
+      runTransitionLoop("desktop", drag.fromIndex, drag.toIndex, drag.direction, currentProgress, 0, true);
     }
   };
 
@@ -488,9 +430,7 @@ export function BinderPortfolio() {
   // REAL-TIME INTERACTIVE SWIPE-TO-TURN (Mobile / Tablet)
   // ==========================================================
   const handleMobileTouchStart = (e: React.TouchEvent) => {
-    const originIndex = transitionRef.current
-      ? settlePendingTransition()
-      : currentIndexRef.current;
+    const originIndex = transitionRef.current ? settlePendingTransition() : currentIndexRef.current;
     const touch = e.touches[0];
     const width = mobileStageRef.current?.offsetWidth || 360;
 
@@ -522,8 +462,7 @@ export function BinderPortfolio() {
       }
       if (Math.abs(rawDx) > 14 && Math.abs(rawDx) > Math.abs(rawDy) * 1.25) {
         const direction: "next" | "prev" = rawDx < 0 ? "next" : "prev";
-        const targetIdx =
-          direction === "next" ? drag.fromIndex + 1 : drag.fromIndex - 1;
+        const targetIdx = direction === "next" ? drag.fromIndex + 1 : drag.fromIndex - 1;
         if (targetIdx < 0 || targetIdx >= PAGE_ORDER.length) {
           dragSessionRef.current = null;
           return;
@@ -564,25 +503,9 @@ export function BinderPortfolio() {
 
     if (shouldComplete) {
       syncBrowserHash(drag.toIndex);
-      runTransitionLoop(
-        "mobile",
-        drag.fromIndex,
-        drag.toIndex,
-        drag.direction,
-        currentProgress,
-        1,
-        false
-      );
+      runTransitionLoop("mobile", drag.fromIndex, drag.toIndex, drag.direction, currentProgress, 1, false);
     } else {
-      runTransitionLoop(
-        "mobile",
-        drag.fromIndex,
-        drag.toIndex,
-        drag.direction,
-        currentProgress,
-        0,
-        true
-      );
+      runTransitionLoop("mobile", drag.fromIndex, drag.toIndex, drag.direction, currentProgress, 0, true);
     }
   };
 
@@ -619,7 +542,7 @@ export function BinderPortfolio() {
         }
       }
     },
-    [hoveredProjectId, navigateToPage]
+    [hoveredProjectId, navigateToPage],
   );
 
   const renderDesktopSheet = useCallback(
@@ -630,14 +553,10 @@ export function BinderPortfolio() {
       return (
         <div
           className={`relative flex h-full w-full flex-col justify-between bg-page border border-border-subtle ${
-            side === "left"
-              ? "rounded-l-[18px] rounded-r-[12px] pl-8 pr-12 xl:pl-11 xl:pr-14 py-7 xl:py-8 page-spine-left"
-              : "rounded-r-[18px] rounded-l-[12px] pl-12 pr-8 xl:pl-14 xl:pr-11 py-7 xl:py-8 page-spine-right"
+            side === "left" ? "rounded-l-[18px] rounded-r-[12px] pl-8 pr-12 xl:pl-11 xl:pr-14 py-7 xl:py-8 page-spine-left" : "rounded-r-[18px] rounded-l-[12px] pl-12 pr-8 xl:pl-14 xl:pr-11 py-7 xl:py-8 page-spine-right"
           }`}
         >
-          <div className="flex-1 min-h-0">
-            {side === "left" ? spread.left : spread.right}
-          </div>
+          <div className="flex-1 min-h-0">{side === "left" ? spread.left : spread.right}</div>
 
           <footer className="mt-4 flex items-center justify-between pt-2 text-[10px] xl:text-[11px] text-ink-muted select-none">
             {side === "left" ? (
@@ -659,7 +578,7 @@ export function BinderPortfolio() {
         </div>
       );
     },
-    [renderSpread]
+    [renderSpread],
   );
 
   const renderMobilePageCard = useCallback(
@@ -684,14 +603,12 @@ export function BinderPortfolio() {
 
           <footer className="mt-8 flex items-center justify-between border-t border-border-subtle/70 pt-3 text-[11px] text-ink-muted">
             <span>{PROFILE.copyright}</span>
-            <span className="tabular-nums text-coral">
-              {meta.code ?? `${idx + 1}/${PAGE_ORDER.length}`}
-            </span>
+            <span className="tabular-nums text-coral">{meta.code ?? `${idx + 1}/${PAGE_ORDER.length}`}</span>
           </footer>
         </div>
       );
     },
-    [renderSpread]
+    [renderSpread],
   );
 
   // ==========================================================
@@ -701,9 +618,7 @@ export function BinderPortfolio() {
     if (!transition) return currentIndex;
     if (transition.isReverting) return transition.fromIndex;
     if (transition.isDragging) {
-      return transition.progress >= 0.5
-        ? transition.toIndex
-        : transition.fromIndex;
+      return transition.progress >= 0.5 ? transition.toIndex : transition.fromIndex;
     }
     return transition.toIndex;
   }, [currentIndex, transition]);
@@ -719,20 +634,11 @@ export function BinderPortfolio() {
   const p = transition ? transition.progress : 0;
 
   // Exactly 1 base sheet per side (NEVER 2 stacked frames!)
-  const leftBasePageId =
-    transition && isDesktopFlip
-      ? getPageByIndex(isNextFlip ? transition.fromIndex : transition.toIndex).id
-      : getPageByIndex(currentIndex).id;
+  const leftBasePageId = transition && isDesktopFlip ? getPageByIndex(isNextFlip ? transition.fromIndex : transition.toIndex).id : getPageByIndex(currentIndex).id;
 
-  const rightBasePageId =
-    transition && isDesktopFlip
-      ? getPageByIndex(isNextFlip ? transition.toIndex : transition.fromIndex).id
-      : getPageByIndex(currentIndex).id;
+  const rightBasePageId = transition && isDesktopFlip ? getPageByIndex(isNextFlip ? transition.toIndex : transition.fromIndex).id : getPageByIndex(currentIndex).id;
 
-  const mobileBasePageId =
-    transition && isMobileFlip
-      ? getPageByIndex(isNextFlip ? transition.toIndex : transition.fromIndex).id
-      : getPageByIndex(currentIndex).id;
+  const mobileBasePageId = transition && isMobileFlip ? getPageByIndex(isNextFlip ? transition.toIndex : transition.fromIndex).id : getPageByIndex(currentIndex).id;
 
   // Memoize the single turning leaf faces once per transition ID (60 FPS smooth)
   const flipId = transition?.id ?? 0;
@@ -757,27 +663,16 @@ export function BinderPortfolio() {
   }, [flipId, flipFromId, flipToId, flipDir, flipMode, renderMobilePageCard]);
 
   // Smooth cast shadows sweeping across underlay pages during the turn
-  const rightShadowAlpha = isDesktopFlip
-    ? isNextFlip
-      ? clamp01(1 - p * 1.18) * 0.56
-      : clamp01((p - 0.42) * 1.8) * 0.45 * (1 - p) * 2
-    : 0;
+  const rightShadowAlpha = isDesktopFlip ? (isNextFlip ? clamp01(1 - p * 1.18) * 0.56 : clamp01((p - 0.42) * 1.8) * 0.45 * (1 - p) * 2) : 0;
 
-  const leftShadowAlpha = isDesktopFlip
-    ? isPrevFlip
-      ? clamp01(1 - p * 1.18) * 0.56
-      : clamp01((p - 0.42) * 1.8) * 0.45 * (1 - p) * 2
-    : 0;
+  const leftShadowAlpha = isDesktopFlip ? (isPrevFlip ? clamp01(1 - p * 1.18) * 0.56 : clamp01((p - 0.42) * 1.8) * 0.45 * (1 - p) * 2) : 0;
 
   return (
     <div className="relative flex min-h-screen flex-col justify-between bg-canvas text-ink overflow-x-hidden">
       {/* Main Binder Stage */}
       <main className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center px-3 pt-4 pb-2 sm:px-6 lg:px-8 lg:py-6">
         {/* Mobile & Tablet Sticky Index Tabs */}
-        <MobileBinderTabs
-          activeTab={activeMeta.tab}
-          onSelectPage={navigateToPage}
-        />
+        <MobileBinderTabs activeTab={activeMeta.tab} onSelectPage={navigateToPage} />
 
         {/* ======================================================
             DESKTOP 2-PAGE SPIRAL BINDER SPREAD (>= 1024px)
@@ -785,30 +680,16 @@ export function BinderPortfolio() {
         <div className="hidden lg:flex w-full items-stretch justify-center">
           <div className="relative flex w-full max-w-[1220px] items-stretch">
             {/* Realistic multi-layer stacked paper thickness edges */}
-            <div
-              className="pointer-events-none absolute -left-2.5 top-3.5 bottom-3.5 w-4 rounded-l-[18px] border border-r-0 border-border-subtle/50 bg-[#171812]"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -left-1.5 top-2 bottom-2 w-3 rounded-l-[18px] border border-r-0 border-border-subtle/80 bg-page/80"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute right-[28px] xl:right-[30px] top-3.5 bottom-3.5 w-4 rounded-r-[18px] border border-l-0 border-border-subtle/50 bg-[#171812]"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute right-[31px] xl:right-[33px] top-2 bottom-2 w-3 rounded-r-[18px] border border-l-0 border-border-subtle/80 bg-page/80"
-              aria-hidden="true"
-            />
+            <div className="pointer-events-none absolute -left-2.5 top-3.5 bottom-3.5 w-4 rounded-l-[18px] border border-r-0 border-border-subtle/50 bg-[#171812]" aria-hidden="true" />
+            <div className="pointer-events-none absolute -left-1.5 top-2 bottom-2 w-3 rounded-l-[18px] border border-r-0 border-border-subtle/80 bg-page/80" aria-hidden="true" />
+            <div className="pointer-events-none absolute right-[28px] xl:right-[30px] top-3.5 bottom-3.5 w-4 rounded-r-[18px] border border-l-0 border-border-subtle/50 bg-[#171812]" aria-hidden="true" />
+            <div className="pointer-events-none absolute right-[31px] xl:right-[33px] top-2 bottom-2 w-3 rounded-r-[18px] border border-l-0 border-border-subtle/80 bg-page/80" aria-hidden="true" />
 
             {/* 3D Perspective Binder Spread Container */}
             <div
               ref={stageRef}
               key={reducedFadeKey > 0 ? `fade-${reducedFadeKey}` : "binder"}
-              className={`binder-stage relative grid flex-1 grid-cols-2 gap-6 xl:gap-7 h-[600px] xl:h-[650px] ${
-                reducedFadeKey > 0 ? "reduced-motion-fade" : ""
-              }`}
+              className={`binder-stage relative grid flex-1 grid-cols-2 gap-6 xl:gap-7 h-[600px] xl:h-[650px] ${reducedFadeKey > 0 ? "reduced-motion-fade" : ""}`}
             >
               {/* LEFT BASE SHEET (Always 1 single clean sheet — zero double stacking) */}
               <div className="relative z-10 h-full w-full">
@@ -818,8 +699,7 @@ export function BinderPortfolio() {
                   <div
                     className="pointer-events-none absolute inset-0 z-10 rounded-l-[18px] rounded-r-[12px]"
                     style={{
-                      background:
-                        "linear-gradient(to left, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.34) 44%, transparent 88%)",
+                      background: "linear-gradient(to left, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.34) 44%, transparent 88%)",
                       opacity: leftShadowAlpha,
                     }}
                   />
@@ -841,11 +721,7 @@ export function BinderPortfolio() {
                     title="Klik atau geser dari pojok kiri bawah untuk halaman sebelumnya"
                   >
                     <span
-                      className={`page-corner-peel-left pointer-events-none absolute bottom-0 left-0 block rounded-tr-lg shadow-[4px_-4px_12px_rgba(0,0,0,0.65)] ${
-                        cornerHover === "left"
-                          ? "h-14 w-14 opacity-100"
-                          : "h-6 w-6 opacity-55"
-                      }`}
+                      className={`page-corner-peel-left pointer-events-none absolute bottom-0 left-0 block rounded-tr-lg shadow-[4px_-4px_12px_rgba(0,0,0,0.65)] ${cornerHover === "left" ? "h-14 w-14 opacity-100" : "h-6 w-6 opacity-55"}`}
                     />
                   </div>
                 )}
@@ -859,8 +735,7 @@ export function BinderPortfolio() {
                   <div
                     className="pointer-events-none absolute inset-0 z-10 rounded-r-[18px] rounded-l-[12px]"
                     style={{
-                      background:
-                        "linear-gradient(to right, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.34) 44%, transparent 88%)",
+                      background: "linear-gradient(to right, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.34) 44%, transparent 88%)",
                       opacity: rightShadowAlpha,
                     }}
                   />
@@ -883,9 +758,7 @@ export function BinderPortfolio() {
                   >
                     <span
                       className={`page-corner-peel-right pointer-events-none absolute bottom-0 right-0 block rounded-tl-lg shadow-[-4px_-4px_12px_rgba(0,0,0,0.65)] ${
-                        cornerHover === "right"
-                          ? "h-14 w-14 opacity-100"
-                          : "h-6 w-6 opacity-55"
+                        cornerHover === "right" ? "h-14 w-14 opacity-100" : "h-6 w-6 opacity-55"
                       }`}
                     />
                   </div>
@@ -893,28 +766,16 @@ export function BinderPortfolio() {
               </div>
 
               {/* Single Clean Solid 2-Sided Turning Leaf (mounted ONLY during active flip) */}
-              {transition &&
-                isDesktopFlip &&
-                activeDesktopFront &&
-                activeDesktopBack && (
-                  <CurvedFlipSheet
-                    mode="desktop"
-                    direction={transition.direction}
-                    progress={transition.progress}
-                    frontSheet={activeDesktopFront}
-                    backSheet={activeDesktopBack}
-                  />
-                )}
+              {transition && isDesktopFlip && activeDesktopFront && activeDesktopBack && (
+                <CurvedFlipSheet mode="desktop" direction={transition.direction} progress={transition.progress} frontSheet={activeDesktopFront} backSheet={activeDesktopBack} />
+              )}
 
               {/* 9 Coral-Orange Center Spiral Rings (permanently mounted at z-40) */}
               <DesktopSpiralRings />
             </div>
 
             {/* 4 Vertical Right-Side Index Tabs */}
-            <DesktopBinderTabs
-              activeTab={activeMeta.tab}
-              onSelectPage={navigateToPage}
-            />
+            <DesktopBinderTabs activeTab={activeMeta.tab} onSelectPage={navigateToPage} />
           </div>
         </div>
 
@@ -956,13 +817,7 @@ export function BinderPortfolio() {
         {/* ======================================================
             MOBILE & TABLET SINGLE-COLUMN BINDER (< 1024px)
             ====================================================== */}
-        <div
-          className="flex lg:hidden flex-col w-full max-w-2xl mx-auto pl-2.5"
-          onTouchStart={handleMobileTouchStart}
-          onTouchMove={handleMobileTouchMove}
-          onTouchEnd={handleMobileTouchEnd}
-          onTouchCancel={handleMobileTouchEnd}
-        >
+        <div className="flex lg:hidden flex-col w-full max-w-2xl mx-auto pl-2.5" onTouchStart={handleMobileTouchStart} onTouchMove={handleMobileTouchMove} onTouchEnd={handleMobileTouchEnd} onTouchCancel={handleMobileTouchEnd}>
           <div ref={mobileStageRef} className="mobile-binder-stage relative">
             {/* Left-edge vertical coral spiral rings (permanently z-40) */}
             <MobileSpiralRings />
@@ -975,25 +830,15 @@ export function BinderPortfolio() {
                 <div
                   className="pointer-events-none absolute inset-0 z-10 rounded-2xl"
                   style={{
-                    background:
-                      "linear-gradient(to right, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.32) 48%, transparent 90%)",
-                    opacity: isNextFlip
-                      ? clamp01(1 - p * 1.15) * 0.54
-                      : clamp01(p * 1.15) * 0.54,
+                    background: "linear-gradient(to right, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.32) 48%, transparent 90%)",
+                    opacity: isNextFlip ? clamp01(1 - p * 1.15) * 0.54 : clamp01(p * 1.15) * 0.54,
                   }}
                 />
               )}
             </div>
 
             {/* Active 1-Leaf Turning Page on Mobile */}
-            {transition && isMobileFlip && activeMobileFront && (
-              <CurvedFlipSheet
-                mode="mobile"
-                direction={transition.direction}
-                progress={transition.progress}
-                frontSheet={activeMobileFront}
-              />
-            )}
+            {transition && isMobileFlip && activeMobileFront && <CurvedFlipSheet mode="mobile" direction={transition.direction} progress={transition.progress} frontSheet={activeMobileFront} />}
           </div>
 
           {/* Mobile Prev / Next Book-Turn Controls */}
@@ -1027,11 +872,7 @@ export function BinderPortfolio() {
 
       {/* Bottom Repeating Batik Patrakomala Border Strip matching all 10 PDF pages */}
       <div className="w-full py-2.5 sm:py-3 px-2 overflow-hidden">
-        <PatrakomalaBorderStrip
-          count={22}
-          className="text-rust-muted/70"
-          itemClassName="w-10 h-8 sm:w-12 sm:h-9 shrink-0"
-        />
+        <PatrakomalaBorderStrip count={22} className="text-rust-muted/70" itemClassName="w-10 h-8 sm:w-12 sm:h-9 shrink-0" />
       </div>
 
       {/* Lightbox Zoom Modal for _lampiran/ project screenshots */}
